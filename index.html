@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test experimental de Sociónica Clásica">
+  <title>Test de Sociónica Clásica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="site-header">
+      <p class="eyebrow">SOCIONICS · CLASSICAL MODEL</p>
+      <h1>Test de Sociónica</h1>
+      <p class="lede">Un cuestionario de autoinforme para explorar qué sociotipo resulta más compatible con tus respuestas.</p>
+    </header>
+
+    <section id="intro" class="panel">
+      <h2>Antes de empezar</h2>
+      <p>Lee cada afirmación y selecciona la opción que mejor represente tu forma habitual de pensar, percibir o actuar. Responde según cómo eres normalmente, no según cómo crees que deberías ser.</p>
+      <p class="muted">Esta es una versión inicial funcional. Las preguntas y los grupos de puntuación de ejemplo deben sustituirse por tus 64 statements y tu clasificación definitiva antes de publicar el test como terminado.</p>
+      <div class="scale-preview" aria-label="Escala de respuesta">
+        <span>1 · Totalmente en desacuerdo</span>
+        <span>2 · En desacuerdo</span>
+        <span>3 · Ni de acuerdo ni en desacuerdo</span>
+        <span>4 · De acuerdo</span>
+        <span>5 · Totalmente de acuerdo</span>
+      </div>
+      <button id="start-btn" class="primary">Comenzar test <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="test" class="panel hidden" aria-live="polite">
+      <div class="progress-row">
+        <span id="progress-label">Pregunta 1 de 64</span>
+        <span id="progress-percent">2%</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <p id="element-label" class="eyebrow">ELEMENTO</p>
+      <h2 id="question-text" class="question-text"></h2>
+      <fieldset id="answer-options" class="answer-options">
+        <legend class="sr-only">Elige una respuesta</legend>
+      </fieldset>
+      <p id="validation-message" class="validation" role="status"></p>
+      <div class="nav-row">
+        <button id="back-btn" class="secondary">← Anterior</button>
+        <button id="next-btn" class="primary">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel hidden" aria-live="polite">
+      <p class="eyebrow">RESULTADO</p>
+      <h2>Tu sociotipo más compatible</h2>
+      <div class="result-main">
+        <span id="result-type" class="result-type">—</span>
+        <div>
+          <p id="result-subtitle" class="result-subtitle"></p>
+          <p id="result-description" class="muted">El resultado se basa en las reglas de puntuación configuradas para este cuestionario.</p>
+        </div>
+      </div>
+      <h3>Puntuaciones relativas</h3>
+      <p class="muted small">Estas cifras muestran la distribución relativa de las puntuaciones de este test; no son probabilidades estadísticas calibradas.</p>
+      <div id="score-list" class="score-list"></div>
+      <div class="nav-row result-actions">
+        <button id="restart-btn" class="secondary">Repetir test</button>
+        <button id="download-btn" class="primary">Descargar mis respuestas</button>
+      </div>
+    </section>
+    <footer><span>Proyecto independiente · Modelo de puntuación experimental</span></footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
